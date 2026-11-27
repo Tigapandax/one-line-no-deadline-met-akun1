@@ -15,6 +15,9 @@ if (line.length < 1 || line.length > 200) {
 if (line.includes("\n")) {
   throw new Error("entry must be a single line");
 }
+if (!/[.!?…]$/.test(line)) {
+  throw new Error("entry must end with terminal punctuation");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
